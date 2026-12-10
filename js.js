@@ -1,6 +1,6 @@
 
 let url = "https://tinkr.tech/sdb/Antiyoyjaro/jaroyoy";
-let result = ""
+let result;
 let userNameInput = ez.dom.select("#userName").at(0)
 let joinButton = ez.dom.select("#join").at(0)
 let bottomUiElem = ez.dom.select("#bottomUi").at(0)
@@ -9,7 +9,7 @@ let gameStartButton;
 
 async function fetchData() {
     result = await ez.request.get(url);
-   // console.log(result);
+    // console.log(result);
     const game = ez.dom.select("#game").at(0)
     ez.dom.removeChildren(game)
     for (const hex of result.body.map) {
@@ -24,12 +24,18 @@ async function fetchData() {
                     left: hex.x + "px",
                     top: hex.y + "px",
                     height: hex.height + "px",
-                    width: hex.width + "px"
+                    width: hex.width + "px",
+                    zIndex: 0
                 }
             })
-
+            const currentHex = game.lastElementChild
+            currentHex.addEventListener("click", function () {
+                console.log("Clicked on hex: " + hex.x + ", " + hex.y)
+            })
         }
+
     }
+
     for (const hex of result.body.map) {
         if (hex.type === "impassable") {
             continue
@@ -38,13 +44,15 @@ async function fetchData() {
                 ez.dom.create(game, {
                     tag: "img",
                     src: "https://tinkr.tech" + hex.unit_image,
+                    pointerEvents: "none",
                     style: {
                         position: "absolute",
                         left: (hex.x + hex.width / 2) + "px",
                         top: (hex.y + hex.height / 5) + "px",
                         transform: "translate(-50%, -50%)",
                         objectFit: "contain",
-                        zIndex: 2}
+                        zIndex: 2
+                    },
 
                 })
 
@@ -59,7 +67,9 @@ async function fetchData() {
                         top: (hex.y + hex.height / 5) + "px",
                         transform: "translate(-50%, -50%)",
                         objectFit: "contain",
-                        zIndex:1}
+                        zIndex: 2,
+                        pointEvents: "none"
+                    }
 
                 })
             }
@@ -108,7 +118,7 @@ async function joinGame() {
     }
 }
 
-//setInterval(fetchData, 1000)
-fetchData()
+setInterval(fetchData, 1000)
+//fetchData()
 joinButton.addEventListener("click", joinGame)
 
