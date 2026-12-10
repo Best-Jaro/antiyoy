@@ -1,6 +1,12 @@
 
 let url = "https://tinkr.tech/sdb/Antiyoyjaro/jaroyoy";
 let result = ""
+let userNameInput = ez.dom.select("#userName").at(0)
+let joinButton = ez.dom.select("#join").at(0)
+let bottomUiElem = ez.dom.select("#bottomUi").at(0)
+let userData = ""
+let gameStartButton;
+
 async function fetchData() {
     result = await ez.request.get(url);
    // console.log(result);
@@ -48,14 +54,48 @@ async function fetchData() {
         }
     }
 }
-let userNameInput = ez.dom.select("#userName").at(0)
-let joinButton = ez.dom.select("#join").at(0)
 
 
+function lobbyUiLoad() {
+    ez.dom.create(bottomUiElem, {tag: "button", id: "gameStart", text: "Start Game", style: {fieldSizing: "content"}})
+    gameStartButton = ez.dom.select("#gameStart").at(0)
+    gameStartButton.addEventListener("click", startGame)
+}
+async function startGame() {
+    let startResponse = await ez.request.post(url, {action: "start"})
+    if (startResponse.body.ok === true) {
+        console.log("Game started successfully")
+        ez.dom.remove(gameStartButton)
+    }else{
+        console.log("Failed to start game")
+        gameStartButton.value = "Failed to start game"
+    }
+}
 async function joinGame() {
    let joinResponse = await ez.request.post(url, {action: "join", username: userNameInput.value})
-    console.log(joinResponse)
+    if (joinResponse.status === 200) {
+        console.log("Joined game successfully")
+        userNameInput.value = "Joined as: " + userNameInput.value
+        ez.dom.remove(joinButton)
+        ez.store.local.set(userData, {username: userNameInput.value, player_key: joinResponse.body.player_key})
+        userNameInput.style.color = "green"
+        userNameInput.disabled = true
+        lobbyUiLoad()
+    }else if(joinResponse.body.error === "username_taken") {
+        console.log("Username is already taken")
+        userNameInput.value = ""
+        userNameInput.placeholder = "Username is already taken"
+
+
+    }else{
+        console.log("Failed to join game")
+        userNameInput.value = ""
+        userNameInput.placeholder = "Failed to join game"
+
+
+    }
 }
 
 setInterval(fetchData, 1000)
 joinButton.addEventListener("click", joinGame)
+

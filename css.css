@@ -12,9 +12,10 @@
     top: 800px
 }
 #userName{
-    width: 100px;
-
+    field-sizing: content;
+min-width: 100px;
 }
+
 body {
     background: #36363f;
 }
