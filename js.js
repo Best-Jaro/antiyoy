@@ -38,7 +38,13 @@ async function fetchData() {
                 ez.dom.create(game, {
                     tag: "img",
                     src: "https://tinkr.tech" + hex.unit_image,
-                    style: {position: "absolute", left: hex.x + "px", top: hex.y + "px",objectFit: "contain", zIndex: 2}
+                    style: {
+                        position: "absolute",
+                        left: (hex.x + hex.width / 2) + "px",
+                        top: (hex.y + hex.height / 5) + "px",
+                        transform: "translate(-50%, -50%)",
+                        objectFit: "contain",
+                        zIndex: 2}
 
                 })
 
@@ -47,7 +53,13 @@ async function fetchData() {
                 ez.dom.create(game, {
                     tag: "img",
                     src: "https://tinkr.tech" + hex.building_image,
-                    style: {position: "absolute", left: hex.x -5 + "px", top: hex.y -45 + "px",objectFit: "contain", zIndex:1}
+                    style: {
+                        position: "absolute",
+                        left: (hex.x + hex.width / 2) + "px",
+                        top: (hex.y + hex.height / 5) + "px",
+                        transform: "translate(-50%, -50%)",
+                        objectFit: "contain",
+                        zIndex:1}
 
                 })
             }
@@ -96,6 +108,7 @@ async function joinGame() {
     }
 }
 
-setInterval(fetchData, 1000)
+//setInterval(fetchData, 1000)
+fetchData()
 joinButton.addEventListener("click", joinGame)
 
