@@ -1,4 +1,20 @@
 #gameUi{
+
+}
+#bottomUi{
+    width: 860px;
+    padding: 16px;
+    background: #1e293b;
+    color: white;
+    border-radius: 10px;
     position: relative;
     z-index: 3;
+    top: 800px
+}
+#userName{
+    width: 100px;
+
+}
+body {
+    background: #36363f;
 }

@@ -3,7 +3,7 @@ let url = "https://tinkr.tech/sdb/Antiyoyjaro/jaroyoy";
 let result = ""
 async function fetchData() {
     result = await ez.request.get(url);
-    console.log(result);
+   // console.log(result);
     const game = ez.dom.select("#game").at(0)
     ez.dom.removeChildren(game)
     for (const hex of result.body.map) {
@@ -48,6 +48,14 @@ async function fetchData() {
         }
     }
 }
+let userNameInput = ez.dom.select("#userName").at(0)
+let joinButton = ez.dom.select("#join").at(0)
+
+
+async function joinGame() {
+   let joinResponse = await ez.request.post(url, {action: "join", username: userNameInput.value})
+    console.log(joinResponse)
+}
 
 setInterval(fetchData, 1000)
-
+joinButton.addEventListener("click", joinGame)
